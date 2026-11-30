@@ -88,7 +88,7 @@ Gogs exposes **no** pull-request API (`/pulls` returns 404), and the issues list
 **webform**: Python-stdlib session login + CSRF form POSTs, no browser and no OS
 dependency, identical behavior on macOS, Linux, and containers:
 
-- `pr list` scrapes `/pulls?type=all&state=…` (paginated)
+- `pr list` scrapes `/pulls?type=all&state=…` (paginated). Each row is matched by its `#N` label, whatever its color (Gogs draws open PRs green and merged ones purple)
 - `pr create` POSTs the compare-page form (`title`/`content`); the redirect
   target carries the new PR number
 - `pr merge` POSTs the `/pulls/N/merge` form (`merge_style`)

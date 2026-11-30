@@ -42,6 +42,7 @@ import re
 import subprocess
 import sys
 from dataclasses import dataclass
+from html import unescape
 from pathlib import Path
 from typing import Any, Callable, Sequence
 from urllib import error, request
@@ -292,7 +293,7 @@ def token_setup_message() -> str:
         "Create one in Gogs:",
         f"1. Log in and open: {base}/user/settings/applications",
         "2. Generate a token (for example named: gogs-cli)",
-        f"3. Save it in: {ENV_GLOBAL}",
+        f"3. Save it in: {ENV_GLOBAL_CANDIDATES[0]}",
         "",
         "Example:",
         "mkdir -p ~/.config/gogs-cli",
@@ -587,7 +588,7 @@ _CSRF_META_RE = re.compile(r'<meta\s+name="_csrf"\s+content="([^"]+)"')
 
 
 def _strip_tags(html: str) -> str:
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
+    return unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)))
 
 
 class _WebformClient:
@@ -669,7 +670,7 @@ def _webform_for(t: Target) -> _WebformClient:
 
 # -- webform: pr list -------------------------------------------------------- #
 _PULLS_ITEM_RE = re.compile(
-    r'<li class="item">\s*<div class="ui black label">#(\d+)</div>\s*'
+    r'<li class="item">\s*<div class="ui [a-z]+ label">#(\d+)</div>\s*'
     r'<a class="title[^"]*" href="[^"]*">(.*?)</a>(.*?)</li>', re.S)
 _PULLS_PAGE_RE = re.compile(r'[?&]page=(\d+)')
 
